@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mau Mabar Cik 🌸</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ffd6e8,#f8c8dc,#e9d5ff);
+ color:#a33c70;
+}
+.card{
+ width:100%;max-width:430px;background:#fff9fc;
+ padding:27px 20px;border-radius:25px;
+ text-align:center;box-shadow:0 12px 35px #a94b7930;
+}
+h1{color:#d34e91;font-size:29px}
+p{color:#a85b80;line-height:1.5}
+.flower{font-size:35px}
+.page{display:none}
+.page.active{display:block;animation:appear .4s}
+.choices{display:grid;gap:11px;margin-top:20px}
+button{
+ border:0;border-radius:15px;padding:15px;
+ background:#ffd6e8;color:#a33c70;
+ font-weight:bold;font-size:16px;cursor:pointer;
+ transition:.2s;width:100%;margin-top:8px;
+}
+button:active{transform:scale(.92)}
+button:hover{background:#ffc0dc}
+.next{background:#df77aa;color:white}
+input{
+ width:100%;padding:15px;border:2px solid #f4bdd6;
+ border-radius:12px;margin-top:15px;font-size:16px;
+}
+.recap{
+ text-align:left;background:#fff0f6;padding:16px;
+ border-radius:15px;line-height:1.8;margin-top:15px;
+ overflow-wrap:anywhere;
+}
+.qr{
+ width:260px;height:260px;object-fit:contain;
+ background:white;padding:8px;border-radius:12px;
+ margin:15px auto;
+}
+.petal{
+ position:fixed;pointer-events:none;z-index:9999;
+ font-size:23px;animation:fly .9s forwards;
+}
+@keyframes fly{
+ to{opacity:0;transform:translateY(-100px) rotate(180deg) scale(1.5)}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<!-- HALAMAN 1 -->
+<section class="page active" id="p1">
+<div class="flower">🌸🌷🌸</div>
+<h1>Mau mabar cik?</h1>
+<p>Pilih jawabanmu yaa 💗</p>
+<div class="choices">
+<button onclick="pick(0,'A. iya mau banget')">A. iya mau banget</button>
+<button onclick="pick(0,'B. A')">B. A</button>
+<button onclick="pick(0,'C. B')">C. B</button>
+<button onclick="pick(0,'D. C')">D. C</button>
+</div>
+<button class="next" onclick="go(2)">Lanjut 🌷</button>
+</section>
+
+<!-- HALAMAN 2 -->
+<section class="page" id="p2">
+<div class="flower">🎮🌷</div>
+<h1>Mau mabar game apa?</h1>
+<p>Pilih game yang kamu mau 🗿</p>
+<div class="choices">
+<button onclick="pick(1,'A. VD')">A. VD</button>
+<button onclick="pick(1,'B. SUSTER NGESOT')">B. SUSTER NGESOT</button>
+<button onclick="pick(1,'C. ENTAH BINGUNG 🗿')">C. ENTAH BINGUNG 🗿</button>
+<button onclick="custom()">D. isi sendiri</button>
+</div>
+<div id="customBox" style="display:none">
+<input id="customInput" placeholder="Tulis nama game...">
+</div>
+<button class="next" onclick="go(3)">Lanjut 🌷</button>
+</section>
+
+<!-- HALAMAN 3 -->
+<section class="page" id="p3">
+<div class="flower">🍓🌺</div>
+<h1>Kamu suka makanan apa?</h1>
+<p>Ketik di sini ya 💗</p>
+<input id="food" placeholder="Makanan kesukaanmu...">
+<button class="next" onclick="go(4)">Lanjut 🌷</button>
+</section>
+
+<!-- HALAMAN 4 -->
+<section class="page" id="p4">
+<div class="flower">💐🌸💐</div>
+<h1>Rekap jawabanmu!</h1>
+<div class="recap" id="result"></div>
+<p>Screenshot halaman ini dan kirim ke aku ya 📸</p>
+<button class="next" onclick="window.print()">Screenshot / Simpan</button>
+<button class="next" onclick="go(5)">Lanjut 💗</button>
+</section>
+
+<!-- HALAMAN 5 -->
+<section class="page" id="p5">
+<div class="flower">🌸🌷🌸</div>
+<h1>scan qr ini ya canti😘🗿</h1>
+
+<img class="qr"
+src="https://files.catbox.moe/n1ofjz.webp"
+alt="QR Code"
+referrerpolicy="no-referrer"
+onerror="this.alt='QR gagal dimuat. Coba buka lewat hosting.'">
+
+<p>Jangan lupa discan yaa 💗</p>
+</section>
+
+</div>
+
+<script>
+let answers=['','',''];
+
+function pick(i,v){
+ answers[i]=v;
+}
+
+function custom(){
+ document.getElementById('customBox').style.display='block';
+ document.getElementById('customInput').focus();
+}
+
+function go(n){
+
+ if(n===2 && !answers[0]){
+  alert('Pilih jawaban dulu ya 🌸');
+  return;
+ }
+
+ if(n===3){
+  let v=document.getElementById('customInput').value.trim();
+  if(v) answers[1]='D. '+v;
+
+  if(!answers[1]){
+   alert('Pilih game dulu ya 🗿');
+   return;
+  }
+ }
+
+ if(n===4){
+  let f=document.getElementById('food').value.trim();
+  if(!f){
+   alert('Isi makanan kesukaanmu dulu 💗');
+   return;
+  }
+
+  answers[2]=f;
+
+  document.getElementById('result').innerHTML=
+   '<b>1. Mau mabar?</b><br>'+safe(answers[0])+
+   '<br><br><b>2. Mau mabar game apa?</b><br>'+safe(answers[1])+
+   '<br><br><b>3. Makanan kesukaan:</b><br>'+safe(answers[2]);
+ }
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function safe(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+// EFEK BUNGA SAAT DIKLIK
+document.addEventListener('click',function(e){
+ if(!e.target.closest('button'))return;
+
+ for(let i=0;i<8;i++){
+  let petal=document.createElement('span');
+  petal.className='petal';
+  petal.textContent=['🌸','💗','✨','🌷'][i%4];
+  petal.style.left=(e.clientX+Math.random()*60-30)+'px';
+  petal.style.top=(e.clientY+Math.random()*30-15)+'px';
+  document.body.appendChild(petal);
+  setTimeout(()=>petal.remove(),1000);
+ }
+});
+</script>
+</body>
+</html>
